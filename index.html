@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behind the screen · How a health campaign runs</title>
+<meta name="claude:search" content="Two-part scroll story. Part one shows how a health campaign runs, told on an illustrated village: what beneficiaries see, then trigger, macro and micro planning, monitoring and evaluation, setup in the Console, training, go live with household registration, running and monitoring, end of day, reporting, LQAS and mop-up. Part two walks through six hackathon problem statements, each with its illustration, quote, key facts and a live village trace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Fixed stage: the village ===== -->
+<div id="stage" aria-hidden="true">
+  <div id="world">
+    <img class="map" src="img/map/village-day.jpg" alt="">
+    <img class="map" id="dusk" src="img/map/village-dusk.jpg" alt="">
+    <svg id="ov" viewBox="0 0 1920 1080"></svg>
+    <div id="actors"></div>
+  </div>
+  <div id="shade"></div>
+</div>
+
+<!-- Opening photo wall -->
+<div id="wall" aria-hidden="true"></div>
+
+<!-- Photo overlays -->
+<div id="photos" aria-live="off"></div>
+
+<!-- Top bar -->
+<header id="hud">
+  <img class="logo" src="img/digit-hcm-logo-white.png" alt="DIGIT HCM">
+  <nav id="rail" aria-label="Campaign stages"></nav>
+  <div id="keys">↑ ↓ to move · P photos</div>
+</header>
+
+<main id="story">
+
+  <section data-id="open" class="center">
+    <div class="card big">
+      <span class="tag">Health campaigns</span>
+      <h1>Most of us have experienced a health campaign.</h1>
+      <p>A vaccine at school. Polio drops at the door. A bed net. A COVID jab.</p>
+      <span class="hint">Scroll ↓</span>
+    </div>
+  </section>
+
+  <section data-id="front1">
+    <div class="card">
+      <span class="tag">The side we see · 1 / 4</span>
+      <h2>We hear about it.</h2>
+      <p>A mobiliser in the square: there's a vaccination drive this week.</p>
+    </div>
+  </section>
+
+  <section data-id="front2">
+    <div class="card">
+      <span class="tag">The side we see · 2 / 4</span>
+      <h2>We go.</h2>
+      <p>To the clinic, a school, or a post under a tree.</p>
+    </div>
+  </section>
+
+  <section data-id="front3">
+    <div class="card">
+      <span class="tag">The side we see · 3 / 4</span>
+      <h2>We get it.</h2>
+      <p>A nurse, a few seconds, sometimes a cry.</p>
+    </div>
+  </section>
+
+  <section data-id="front4">
+    <div class="card">
+      <span class="tag">The side we see · 4 / 4</span>
+      <h2>We're counted.</h2>
+      <div class="vcard">
+        <div class="vc-top">Vaccination record <b>✓</b></div>
+        <div class="vc-row"><span>Child</span><b>Zara, 1 yr</b></div>
+        <div class="vc-row"><span>Dose</span><b>Polio · dose 1</b></div>
+        <div class="vc-row"><span>Where</span><b>Village clinic</b></div>
+      </div>
+      <p class="muted">That's all most of us ever see.</p>
+    </div>
+  </section>
+
+  <section data-id="behind" class="tall">
+    <div class="card">
+      <span class="tag yellow">Behind the screen</span>
+      <h2>Behind that one moment, a whole system.</h2>
+      <div class="chips">
+        <span>Planning</span><span>Logistics</span><span>People</span><span>Money &amp; budgets</span><span>Data &amp; metrics</span><span>Monitoring</span><span>Strategy: where, when, how long</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="trigger">
+    <div class="card">
+      <span class="tag">01 · Trigger</span>
+      <h2>It starts with a signal.</h2>
+      <p>A disease outbreak. Or a program decides a region needs a campaign.</p>
+      <div class="chips two"><span class="red">Outbreak</span><span>Program decision</span></div>
+    </div>
+  </section>
+
+  <section data-id="macro">
+    <div class="card">
+      <span class="tag">02 · Macro planning</span>
+      <h2>The big questions.</h2>
+      <ol class="qs">
+        <li><b>What</b> campaign?</li>
+        <li><b>Where</b> do we run it?</li>
+        <li><b>How many</b> people?</li>
+        <li><b>What</b> do we deliver?</li>
+        <li><b>What</b> will it cost?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section data-id="micro1">
+    <div class="card">
+      <span class="tag">03 · Micro planning · 1 / 3</span>
+      <h2>Count everyone, down to the village.</h2>
+      <p>Population at the lowest boundary. Pick who the campaign is for: that becomes the <b>denominator</b> for coverage.</p>
+      <div class="seg" id="target" role="group" aria-label="Target group">
+        <button data-t="0" class="on">Under 5</button><button data-t="1">Under 10</button><button data-t="2">Everyone</button>
+      </div>
+      <div class="den"><span id="denNum">986</span><small>people to reach</small></div>
+    </div>
+  </section>
+
+  <section data-id="micro2">
+    <div class="card">
+      <span class="tag">03 · Micro planning · 2 / 3</span>
+      <h2>Who goes where.</h2>
+      <p>Every boundary gets a team. Every few teams get a supervisor. Everyone knows their jurisdiction.</p>
+      <div class="stats"><div><b>4</b>areas</div><div><b>4</b>teams</div><div><b>1</b>supervisor</div></div>
+      <p class="muted">Plus: how data will be collected, checked and sent up.</p>
+    </div>
+  </section>
+
+  <section data-id="micro3">
+    <div class="card">
+      <span class="tag">03 · Micro planning · 3 / 3</span>
+      <h2>What it takes to get there.</h2>
+      <div class="grid6">
+        <span><b>Storage</b></span><span><b>Fixed posts</b></span><span><b>Facility for adverse events</b></span><span><b>Vehicles</b></span><span><b>Stationery</b></span><span><b>Budget</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="me">
+    <div class="card">
+      <span class="tag peri">In parallel · Monitoring &amp; evaluation</span>
+      <h2>Meanwhile, someone decides how we'll know.</h2>
+      <ul class="ticks">
+        <li>How data is collected and sent up</li>
+        <li>The base numbers coverage is tracked against</li>
+        <li>Which reports go to which stakeholder</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-id="setup">
+    <div class="card">
+      <span class="tag">04 · Setup</span>
+      <h2>The plan goes into the HCM Console.</h2>
+      <div class="console">
+        <div class="bar"><i></i></div>
+        <ul>
+          <li>microplan.xlsx uploaded</li>
+          <li>4 boundaries mapped</li>
+          <li>4 teams, 1 supervisor assigned</li>
+          <li>Targets &amp; stock set</li>
+          <li><b>Campaign created</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="train">
+    <div class="card">
+      <span class="tag">05 · Training</span>
+      <h2>A short window to get everyone ready.</h2>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="on" data-k="0">Volunteers</button><button data-k="1">Supervisors</button><button data-k="2">Managers</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+    </div>
+  </section>
+
+  <section data-id="live">
+    <div class="card">
+      <span class="tag">06 · Go live</span>
+      <h2>Door by door.</h2>
+      <div class="phone" id="phone"></div>
+      <p class="muted">Household first, then each member, then the delivery.</p>
+    </div>
+  </section>
+
+  <section data-id="anchor">
+    <div class="card">
+      <span class="tag yellow">Why the household?</span>
+      <h2>The household is the anchor.</h2>
+      <p>It ties every person to a place. Next campaign, the same household shows up, and its data is ready.</p>
+      <div class="cycles">
+        <div><small>Cycle 1</small><b>Registered</b><span>4 members · GPS</span></div>
+        <div class="arrow">→</div>
+        <div class="hi"><small>Cycle 2</small><b>Found</b><span>Reused, not re-entered</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="run" class="xtall">
+    <div class="card sticky">
+      <span class="tag">07 · Running &amp; monitoring</span>
+      <h2>Every sync moves the numbers.</h2>
+      <div class="cov"><b id="covPct">0%</b><small><span id="covN">0</span> of <span id="covD">986</span> reached</small></div>
+      <div class="threads">
+        <div><label>Inventory</label><i><em id="thInv"></em></i><span id="thInvT">100% in stock</span></div>
+        <div><label>Logistics</label><i><em id="thLog"></em></i><span id="thLogT">0 trips</span></div>
+        <div><label>Coverage</label><i><em id="thCov"></em></i><span id="thCovT">0%</span></div>
+        <div><label>Teams</label><i><em id="thTeam"></em></i><span id="thTeamT">4 / 4 active</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="dusk">
+    <div class="card">
+      <span class="tag">End of each day</span>
+      <h2>Supervisors close the day.</h2>
+      <ul class="ticks seq">
+        <li>Attendance taken · 4 / 4</li>
+        <li>Each team's day closed</li>
+        <li>Data-quality flags followed up</li>
+        <li>Tomorrow's plan agreed</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-id="report">
+    <div class="card">
+      <span class="tag">08 · Close &amp; report</span>
+      <h2>Then the reports.</h2>
+      <div class="chips fan">
+        <span>Was it a success?</span><span>Stock &amp; inventory flows</span><span>Team performance</span><span>Payments</span><span>What could be better</span><span>Any filter, any stakeholder</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-id="lqas">
+    <div class="card">
+      <span class="tag">09 · Was it a real success?</span>
+      <h2>Check a random sample.</h2>
+      <p><b>LQAS</b> (Lot Quality Assurance Sampling): survey a few random households in each lot. Did they actually receive it?</p>
+      <button class="btn" id="survey">Run the survey</button>
+      <table class="lots" id="lots" hidden>
+        <tr><td>Lot A · West</td><td>✓ ✓ ✓</td><td class="ok">Pass</td></tr>
+        <tr><td>Lot B · Centre</td><td>✓ ✓ ✓</td><td class="ok">Pass</td></tr>
+        <tr><td>Lot C · Compound</td><td>✓ ✓ ✓</td><td class="ok">Pass</td></tr>
+        <tr><td>Lot D · Lanes</td><td>✓ ✗ ✗</td><td class="bad">Fail</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section data-id="mopup">
+    <div class="card">
+      <span class="tag">09 · Mop-up</span>
+      <h2>Go back for the ones we missed.</h2>
+      <p>A lot that fails gets a mop-up round, targeted at the homes that were missed.</p>
+      <div class="cov small"><b id="mopPct">91%</b><small>coverage in the lanes</small></div>
+    </div>
+  </section>
+
+  <section data-id="end" class="center top">
+    <div class="card big">
+      <span class="tag yellow">That was one campaign</span>
+      <h1>All of that, behind one vaccine.</h1>
+      <p>Next: where it gets hard, and what we can build to help.</p>
+      <p class="fine">The village, names and numbers are illustrative.</p>
+    </div>
+  </section>
+
+  <div id="p2"></div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
