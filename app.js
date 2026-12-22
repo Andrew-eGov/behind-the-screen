@@ -112,6 +112,13 @@ const marks = {};
   [['Tiles', 430, 470], ['Tables', 620, 470], ['Map', 810, 470]].forEach(([t, x, y]) => pill(g, x, y, t, ''));
   pill(g, 620, 395, 'Nothing written down', 'y'); }
 
+{ const g = layer('uc7L', 'uc7'); pill(g, 1230, 330, 'One home, three separate visits', 'y'); }
+{ const g = layer('uc8L', 'uc8');
+  [['Flutter', 1560, 120], ['React 17', 1700, 120], ['React 19', 1840, 120]].forEach(([t, x, y]) => pill(g, x, y, t, ''));
+  pill(g, 1690, 480, 'One fix, built three times', 'y'); }
+{ const g = layer('uc9L', 'uc9');
+  pill(g, 840, 95, 'Programme SOP', ''); pill(g, 840, 150, 'Retyped into the HCM Console', ''); pill(g, 840, 450, 'Checked by hand, if at all', 'y'); }
+
 function setArea(){ for (const k in POP) areaNums[k].textContent = POP[k][tgt].toLocaleString() + ' to reach';
   $('#denNum').textContent = TOT[tgt].toLocaleString(); $('#covD').textContent = TOT[tgt].toLocaleString(); }
 setArea();
@@ -194,6 +201,9 @@ const S = {
   uc4:    {cam:[1520,740,1.45], p2:1, cast:{sup:[1600,1000,{l:'SUPERVISOR', lc:1, s:'Nobody saw\nthis lane'}], cdd:[1840,760,{f:-1}]}},
   uc5:    {cam:[1660,420,1.55], p2:1, cast:{officer:[1630,360,{l:'DATA OFFICER', s:'Just need it\nby village…'}], planner:[1740,370,{f:-1}]}},
   uc6:    {cam:[620,640,1.7], p2:1, dusk:1, cast:{sup:[600,800,{l:'SUPERVISOR', lc:1, s:'So what do we\ndo tomorrow?'}], cdd:[720,805,{f:-1}], cdd2:[800,770,{f:-1}], cdd3:[770,880,{f:-1}], cdd4:[650,880]}},
+  uc7:    {cam:[1230,450,1.9], p2:1, cast:{cdd:[1130,540,{l:'POLIO TEAM'}], cdd2:[1235,575,{l:'SMC TEAM'}], cdd3:[1335,540,{f:-1, l:'NET TEAM'}], mom:[1230,470]}},
+  uc8:    {cam:[1690,300,1.6], p2:1, cast:{officer:[1640,360,{l:'ADMIN · WEB'}], cdd:[1800,390,{f:-1, l:'FIELD · ANDROID'}]}},
+  uc9:    {cam:[840,300,1.7], p2:1, cast:{planner:[800,320,{l:'IMPLEMENTER'}]}},
   north:  {cam:[960,540,1], p2:1, nostage:1}
 };
 
@@ -207,9 +217,9 @@ $$('.st').forEach(b => b.onclick = () => go(FIRST[b.dataset.k]));
 let cur = null;
 function frame(){
   const sc = S[cur] || S.open, [x, y, z] = sc.cam, mob = innerWidth < 820;
-  if (sc.p2){ const st = $('#stage'), w = st.clientWidth, h = st.clientHeight, s = Math.max(w / W, h / H) * Math.max(1, z * .7);
+  if (sc.p2){ const st = $('#stage'), w = st.clientWidth, h = st.clientHeight, s = Math.max(w / W, h / H) * Math.max(1, z * .7) * (mob ? 1.8 : 1);
     let tx = w / 2 - x * s, ty = h / 2 - y * s; tx = Math.min(0, Math.max(w - W * s, tx)); ty = Math.min(0, Math.max(h - H * s, ty));
-    world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; world.style.setProperty('--k', Math.min(2.6, Math.max(1, .95 / s)).toFixed(2)); world.style.setProperty('--inv', (.75 / s).toFixed(2)); return; }
+    world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; world.style.setProperty('--k', Math.min(2.6, Math.max(1, .95 / s)).toFixed(2)); world.style.setProperty('--inv', ((mob ? .5 : .75) / s).toFixed(2)); return; }
   const vw = innerWidth, vh = innerHeight;
   const cover = Math.max(vw / W, vh / H), contain = Math.min(vw / W, vh / H);
   const wide = z <= 1.05;
@@ -367,7 +377,37 @@ const UC = [
   mt:'The end-of-day meeting', md:'What’s agreed tonight leaves no trace, so tomorrow no one knows what each area was told.',
   q:'At the end of the day I have a dashboard, a map and tired teams. I have to turn that into tomorrow’s plan before anyone goes home.', qa:'Kadiatu, Community Health Supervisor',
   facts:[['No trace','decisions from the meeting aren’t recorded'],['By login','actions follow a login, not a place'],['Split','stock data arrives separately from coverage']],
-  hmw:'help supervisors walk into the end-of-day meeting with a ranked list of what to do tomorrow, and why?'}
+  hmw:'help supervisors walk into the end-of-day meeting with a ranked list of what to do tomorrow, and why?'},
+ {n:'07', t:'Integrated Health Campaigns', st:[2,4], draft:1, moment:null,
+  line:'Several programmes, the same households, the same teams, and no combined view.',
+  ctx:'Programmes deliver to the same households through the same field teams, but each has its own eligibility, supply chain and boundary hierarchy. HCM sets each up as its own project, and nothing combines them. Planning together happens in a room, and every change sends everyone back to it.',
+  mt:'Fifteen households, different mixes', md:'One needs polio, one SMC, one a bed net; another SMC and a net. The unit of work is the household and what it needs, not the campaign.',
+  facts:[['97% / 93%','coverage when Tanzania combined three campaigns, because they happened to coincide'],['9','campaigns in one year in Cameroon’s Far North; antenatal care fell about 70%'],['Hard to undo','merging campaigns into one project loses each one’s own coverage reporting']],
+  users:[['Field teams','one visit flow for every campaign in their area, eligibility checked for them'],['Supervisors','all their campaigns in one view, on the map, in delivery and on dashboards'],['Campaign managers','a way to say at setup which campaigns run together, and where'],['Programme managers','coverage per campaign and combined, at any boundary level'],['Donors and owners','their campaign’s own results, kept separate even when delivery is combined']],
+  hyp:'Integration works better as a delivery system than as a joint campaign. Each programme stays its own project and posts requests; the system turns them into household tasks, matched to people with the skills, transport and supplies to deliver them.',
+  build:['A layer over separate campaigns: each keeps its own project and ID','Integration set at setup, by place','A combined view on every screen','Combined delivery, separate records','Coverage per campaign and combined, at any level'],
+  goal:'Polio, SMC and bed nets post requests for the same 15 households. The system assigns tasks to three workers over three days by what each can do and carry; a vaccine task goes only to someone with cold chain. Each worker sees one task list, and each delivery is saved against its own programme.',
+  hmw:'let separate programmes deliver as one, household by household, while each keeps its own eligibility, supplies and results?'},
+ {n:'08', t:'One Framework, One HCM App', st:[1,5], draft:1, moment:null,
+  line:'Three UI stacks and three copies of one design system, so every feature and fix is built more than once.',
+  ctx:'Field workers use a Flutter app. Campaign managers, administrators and supervisors use a React web console that sits in two trees, React 17 and React 19. Each stack has its own design system, routing, data handling and build.',
+  mt:'The field app, drawn twice', md:'The console previews field screens in React; the field app draws the same configuration in Flutter. A new field type has to be built for both.',
+  facts:[['3','UI stacks in two languages'],['6 + 5','app shells and build variants, each upgraded separately'],['3','versions of the DIGIT UI design system']],
+  users:[['Engineering teams','one language, one design system and one set of libraries to upgrade; a fix lands once'],['Country teams and partners','one app to deploy, theme and localise, instead of many shells and a separate APK']],
+  hyp:'One framework can serve every HCM user, from a field worker offline on a low-end Android phone to an administrator on a laptop. With one design system and one configuration renderer, a feature is built once and works everywhere.',
+  build:['Choose one framework, on evidence','One design system, themed once','One role-based app for field, supervisor and admin','One renderer for configuration, so the preview is the real screen','A migration path, one module at a time'],
+  goal:'One codebase builds an Android app and a web app. A field worker registers a household offline on a low-end phone and syncs; a campaign manager edits that same flow in the console, and the preview is the real screen.',
+  hmw:'build each HCM feature once, so it reaches every user on every device?'},
+ {n:'09', t:'Programme SOP to Automated Tests', st:[3,4], draft:1, moment:null,
+  line:'Campaigns are configured, and checked against programme SOPs, by hand, if at all.',
+  ctx:'Every campaign is configured from a programme SOP written in prose: who is eligible, what dose at what age, which products, how many cycles. Someone reads it and retypes each rule into the HCM Console. Nothing checks the result against the SOP.',
+  mt:'A wrong age band', md:'A setup error goes straight to the household. A child gets the wrong dose, or an eligible child is turned away.',
+  facts:[['Twice','the same rule is read by the console and the field app, with separate code'],['None','end-to-end tests on the web console, and none against programme rules'],['More','setup options with every release: more combinations to test']],
+  users:[['Programme managers and SOP owners','proof, clause by clause, that the campaign matches the SOP before launch'],['Campaign implementers','setup mistakes caught when they save, not in the field'],['QA and UAT teams','tests written and run for them'],['Ministries and country teams','a sign-off report they can read without opening the app'],['Field workers','screens that apply the right eligibility and dose']],
+  hyp:'SOP rules can be turned into clear, testable rules, with a person confirming each one. Every campaign can then be checked against its SOP in minutes, whenever its setup or the software changes.',
+  build:['SOP reader: each rule linked to its source text','Human review of every rule','Setup check against confirmed rules','Tests for each rule, including edge ages','One-click run, through to the field app','Sign-off report by SOP clause'],
+  goal:'Someone uploads the SMC SOP. The system pulls out its rules, a reviewer confirms them, and one click checks the setup and runs the tests. A wrong age band planted in the setup is caught and traced to the clause it breaks.',
+  hmw:'turn a programme SOP into a one-click check of the campaign, before a single child is reached?'}
 ];
 const STG = ['Trigger','Macro planning','Micro planning','Live campaign','Coverage review'];
 const U = f => 'img/uc/' + f;
@@ -383,7 +423,7 @@ $('#p2').innerHTML = `
 <section data-id="where" class="p2 wide">
   <div class="pg">
     <span class="tag">Where it gets hard</span>
-    <h2 class="big">Six problems, across the campaign.</h2>
+    <h2 class="big">Nine problems, across the campaign.</h2>
     <p class="lede">Each bar spans the stages its problem touches. Every one protects coverage.</p>
     <div class="bars">
       <div class="bh"><i></i>${STG.map(t => `<span>${t}</span>`).join('')}</div>
@@ -395,13 +435,18 @@ ${UC.map(u => `
 <section data-id="uc${+u.n}" class="p2 uc">
   <div class="pg">
     ${strip(u.st)}
-    <div class="num">${u.n} / 06</div>
+    <div class="num">${u.n} / 09</div>
     <h2 class="big">${u.t}</h2>
     <p class="lede">${u.line}</p>
     <p>${u.ctx}</p>
     <figure class="moment">${u.moment ? `<img src="${U(u.moment)}" alt="${u.mt}">` : ''}<figcaption><small>The moment it breaks</small><b>${u.mt}</b>${u.md}</figcaption></figure>
     <div class="facts">${u.facts.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
-    <blockquote><img src="${U(u.img)}" alt="${u.who}"><div><p>“${u.q}”</p><cite>${u.qa}${u.n === '01' ? '' : ' · a representative voice'}</cite></div></blockquote>
+    ${u.q ? `<blockquote><img src="${U(u.img)}" alt="${u.who}"><div><p>“${u.q}”</p><cite>${u.qa}${u.n === '01' ? '' : ' · a representative voice'}</cite></div></blockquote>` : ''}
+    ${u.users ? `<div class="ux"><small>Who it serves</small><dl>${u.users.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>` : ''}
+    ${u.hyp ? `<div class="ux"><small>Hypothesis</small><p>${u.hyp}</p></div>` : ''}
+    ${u.build ? `<div class="ux"><small>What to build</small><ol>${u.build.map(b => `<li>${b}</li>`).join('')}</ol></div>` : ''}
+    ${u.goal ? `<div class="ux"><small>What success looks like</small><p>${u.goal}</p></div>` : ''}
+    ${u.draft ? `<p class="persona-tbd">Persona and field photo to be added.</p>` : ''}
     ${u.note ? `<p class="note">${u.note}</p>` : ''}
     <div class="hmw"><small>How might we…</small>${u.hmw}</div>
   </div>
@@ -409,7 +454,7 @@ ${UC.map(u => `
 <section data-id="north" class="p2 center">
   <div class="card big">
     <span class="tag yellow">The North Star</span>
-    <h1>Six problems. One goal: coverage.</h1>
+    <h1>Nine problems. One goal: coverage.</h1>
     <p>Every one of them decides whether the next child is reached.</p>
     <p class="fine">Quotes are representative voices from the use-case briefs. Figures are from the briefs’ cited studies.</p>
   </div>
